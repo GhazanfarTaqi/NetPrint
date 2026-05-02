@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyze — NetPrint</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="styles/analyze.css">
+  <!-- <style>
+    :root {
+      --bg: #0D0D0D;
+      --primary: #7B2CBF;
+      --secondary: #00F5D4;
+      --accent: #FF006E;
+      --text: #F1F1F1;
+      --dim: rgba(241, 241, 241, 0.42);
+      --border: rgba(123, 44, 191, 0.22);
+      --bc: rgba(0, 245, 212, 0.18);
+      --gp: rgba(123, 44, 191, 0.1);
+      --gc: rgba(0, 245, 212, 0.08);
+      --mono: 'Space Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      cursor: none;
+    }
+
+    #cd {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    #cr {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--secondary);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      opacity: 0.65;
+    }
+
+    #cr2 {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 245, 212, 0.22);
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 62px;
+      background: rgba(13, 13, 13, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo em {
+      color: var(--secondary);
+      font-style: normal;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2px;
+    }
+
+    nav ul a {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--dim);
+      text-decoration: none;
+      padding: 0.4rem 1rem;
+      border: 1px solid transparent;
+      letter-spacing: 0.12em;
+      transition: all 0.2s;
+    }
+
+    nav ul a:hover,
+    .act {
+      color: var(--secondary) !important;
+      border-color: var(--bc) !important;
+      background: var(--gc) !important;
+    }
+
+    .sys {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sd {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary);
+      animation: bk 2s infinite;
+    }
+
+    @keyframes bk {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.15;
+      }
+    }
+
+    .scan {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.045) 3px, rgba(0, 0, 0, 0.045) 4px);
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    .page {
+      padding: 90px 3.5rem 4rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .ph {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .pt {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--secondary);
+      letter-spacing: 0.3em;
+      margin-bottom: 0.7rem;
+    }
+
+    .pti {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .panel {
+      background: rgba(123, 44, 191, 0.04);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .panel-label {
+      position: absolute;
+      top: -0.55rem;
+      left: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 0 0.5rem;
+      letter-spacing: 0.15em;
+    }
+
+    .flabel {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .finput {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      outline: none;
+      padding: 0.85rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text);
+      transition: border-color 0.2s;
+      margin-bottom: 1.5rem;
+    }
+
+    .finput:focus {
+      border-color: var(--bc);
+    }
+
+    .finput::placeholder {
+      color: var(--dim);
+    }
+
+    .dur-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dur-btn {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--dim);
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      padding: 0.65rem;
+      cursor: none;
+      letter-spacing: 0.1em;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .dur-btn:hover,
+    .dur-sel {
+      color: var(--secondary) !important;
+      border-color: var(--bc) !important;
+      background: var(--gc) !important;
+    }
+
+    .btn-cap {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--bg);
+      background: var(--primary);
+      border: none;
+      padding: 1rem 2rem;
+      cursor: none;
+      width: 100%;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .btn-cap:hover {
+      background: #9535d9;
+    }
+
+    .btn-cap:disabled {
+      background: rgba(123, 44, 191, 0.3);
+      color: var(--dim);
+    }
+
+    .prog {
+      display: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .prog.on {
+      display: block;
+    }
+
+    .prog-top {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .prog-bar {
+      height: 3px;
+      background: rgba(123, 44, 191, 0.2);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      width: 0%;
+      transition: width 0.5s linear;
+    }
+
+    .term {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      min-height: 180px;
+      display: none;
+      margin-bottom: 1.5rem;
+      overflow-y: auto;
+      max-height: 240px;
+    }
+
+    .term.on {
+      display: block;
+    }
+
+    .tline {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--dim);
+      line-height: 2;
+      display: flex;
+      gap: 0.7rem;
+    }
+
+    .tline .pfx {
+      color: var(--secondary);
+    }
+
+    .tline.ok {
+      color: var(--secondary);
+    }
+
+    .tline.err {
+      color: var(--accent);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      display: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats.on {
+      display: grid;
+    }
+
+    .scard {
+      background: var(--bg);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .slab {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      color: var(--dim);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.4rem;
+    }
+
+    .sval {
+      font-family: var(--sans);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .su {
+      font-family: var(--mono);
+      font-size: 0.56rem;
+      color: var(--dim);
+      margin-top: 0.2rem;
+    }
+
+    .actions {
+      display: none;
+      gap: 1rem;
+    }
+
+    .actions.on {
+      display: flex;
+    }
+
+    .btn-res {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--bg);
+      background: var(--secondary);
+      border: none;
+      padding: 0.9rem 2rem;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+
+    .btn-res:hover {
+      background: #00dfc0;
+    }
+
+    .btn-ol {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--secondary);
+      background: transparent;
+      border: 1px solid var(--bc);
+      padding: 0.9rem 2rem;
+      cursor: none;
+      transition: all 0.2s;
+    }
+
+    .btn-ol:hover {
+      background: var(--gc);
+    }
+  </style> -->
+</head>
+
+<body>
+  <div class="scan"></div>
+  <div id="cd"></div>
+  <div id="cr"></div>
+  <div id="cr2"></div>
+  <nav>
+    <a href="index.html" class="logo">Net<em>Print</em></a>
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="analyze.html" class="act">ANALYZE</a></li>
+      <li><a href="compare.html">COMPARE</a></li>
+      <li><a href="results.html">RESULTS</a></li>
+    </ul>
+    <div class="sys">
+      <div class="sd"></div>SYS_ONLINE
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="ph">
+      <p class="pt">// MODULE 01</p>
+      <h1 class="pti">CAPTURE & ANALYZE</h1>
+    </div>
+
+    <div class="panel">
+      <span class="panel-label">// CAPTURE CONFIGURATION</span>
+      <label class="flabel">&gt; TARGET URL</label>
+      <input class="finput" id="urlInput" type="text" placeholder="https://www.example.com" />
+      <label class="flabel">&gt; CAPTURE DURATION</label>
+      <div class="dur-row">
+        <button class="dur-btn" onclick="setDur(5,this)">05 SEC</button>
+        <button class="dur-btn dur-sel" onclick="setDur(10,this)">10 SEC</button>
+        <button class="dur-btn" onclick="setDur(20,this)">20 SEC</button>
+      </div>
+      <button type="button" class="btn-cap" id="capBtn">
+  ▶ INITIATE CAPTURE SEQUENCE
+</button>
+    </div>
+
+    <div class="prog" id="prog">
+      <div class="prog-top"><span id="progLbl">CAPTURING...</span><span id="progPct">0%</span></div>
+      <div class="prog-bar">
+        <div class="prog-fill" id="progFill"></div>
+      </div>
+    </div>
+
+    <div class="term" id="term"></div>
+
+    <div class="stats" id="stats">
+      <div class="scard">
+        <div class="slab">TOTAL PACKETS</div>
+        <div class="sval" id="sP">—</div>
+        <div class="su">CAPTURED</div>
+      </div>
+      <div class="scard">
+        <div class="slab">TOTAL BYTES</div>
+        <div class="sval" id="sB">—</div>
+        <div class="su">TRANSFERRED</div>
+      </div>
+      <div class="scard">
+        <div class="slab">TOP PROTOCOL</div>
+        <div class="sval" id="sPr">—</div>
+        <div class="su">DOMINANT</div>
+      </div>
+      <div class="scard">
+        <div class="slab">BEHAVIOR</div>
+        <div class="sval" id="sBh" style="font-size:0.85rem;margin-top:4px;">—</div>
+        <div class="su" id="sCf">CONFIDENCE: —</div>
+      </div>
+      <div class="scard">
+        <div class="slab">UNIQUE IPs</div>
+        <div class="sval" id="sI">—</div>
+        <div class="su">CONTACTED</div>
+      </div>
+      <div class="scard">
+        <div class="slab">AVG PACKET</div>
+        <div class="sval" id="sA">—</div>
+        <div class="su">BYTES (MEAN)</div>
+      </div>
+    </div>
+
+    <div class="actions" id="acts">
+      <a href="results.html" class="btn-res">VIEW FULL RESULTS →</a>
+      <button class="btn-ol" onclick="reset()">NEW CAPTURE</button>
+    </div>
+  </div>
+  <script src="scripts/analyze.js"></script>
+  <!-- <script>
+    const cd = document.getElementById('cd'), cr = document.getElementById('cr'), cr2 = document.getElementById('cr2');
+    let mx = 0, my = 0, rx = 0, ry = 0, rx2 = 0, ry2 = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cd.style.left = mx + 'px'; cd.style.top = my + 'px'; });
+    (function loop() { rx += (mx - rx) * 0.13; ry += (my - ry) * 0.13; rx2 += (mx - rx2) * 0.06; ry2 += (my - ry2) * 0.06; cr.style.left = rx + 'px'; cr.style.top = ry + 'px'; cr2.style.left = rx2 + 'px'; cr2.style.top = ry2 + 'px'; requestAnimationFrame(loop); })();
+
+    let dur = 10, capIv = null;
+    window.onload = () => { const s = sessionStorage.getItem('analyzeUrl'); if (s) { document.getElementById('urlInput').value = s; sessionStorage.removeItem('analyzeUrl'); } };
+
+    function setDur(d, btn) { dur = d; document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('dur-sel')); btn.classList.add('dur-sel'); }
+
+    function log(msg, type = '') {
+      const t = document.getElementById('term'); t.classList.add('on');
+      const l = document.createElement('div'); l.className = 'tline ' + (type || '');
+      l.innerHTML = `<span class="pfx">›</span> ${msg}`; t.appendChild(l); t.scrollTop = t.scrollHeight;
+    }
+
+    function fmt(b) { if (b > 1048576) return (b / 1048576).toFixed(1) + 'MB'; if (b > 1024) return (b / 1024).toFixed(1) + 'KB'; return b + 'B'; }
+
+    function startCap() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) { log('ERROR: No target URL provided', 'err'); return; }
+      const btn = document.getElementById('capBtn'); btn.disabled = true; btn.textContent = '◼ CAPTURING...';
+      document.getElementById('term').innerHTML = '';
+      document.getElementById('stats').classList.remove('on');
+      document.getElementById('acts').classList.remove('on');
+      document.getElementById('prog').classList.add('on');
+      log('TARGET: ' + url); log('DURATION: ' + dur + ' SECONDS'); log('RESOLVING DNS...');
+      let el = 0;
+      capIv = setInterval(() => {
+        el++;
+        const pct = Math.round(el / dur * 100);
+        document.getElementById('progFill').style.width = pct + '%';
+        document.getElementById('progPct').textContent = pct + '%';
+        if (el === 1) log('INTERFACE DETECTED');
+        if (el === 2) log('TRAFFIC THREAD STARTED');
+        if (el === 3) log('SNIFFER ACTIVE — FILTERING PORT 443/80');
+        if (el === Math.floor(dur / 2)) log('PACKETS SO FAR: ' + (Math.floor(Math.random() * 60) + 20));
+        if (el >= dur) {
+          clearInterval(capIv);
+          document.getElementById('progLbl').textContent = 'PROCESSING...';
+          fetch('/api/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, duration: dur }) })
+            .then(r => r.json()).then(done).catch(() => done(demo(url)));
+        }
+      }, 1000);
+    }
+
+    function demo(url) { return { site_url: url, total_packets: 117, total_bytes: 84523, top_protocol: 'HTTPS', unique_ips: ['142.250.202.106', '8.8.8.8', '142.251.153.119'], dns_queries: ['www.google.com', 'fonts.googleapis.com'], mean_packet_size: 722.4, max_packet_size: 1514, min_packet_size: 54, protocol_distribution: { TCP: 12.3, UDP: 8.5, DNS: 10.2, ICMP: 0, ARP: 2.1, HTTPS: 64.9, HTTP: 2.0 }, behavior_label: 'API-Heavy', confidence: 75.0, capture_timestamp: new Date().toISOString() }; }
+
+    function done(d) {
+      document.getElementById('progFill').style.width = '100%';
+      document.getElementById('progLbl').textContent = 'COMPLETE';
+      log('CAPTURE COMPLETE', 'ok'); log('PACKETS: ' + d.total_packets, 'ok'); log('BEHAVIOR: ' + d.behavior_label + ' (' + d.confidence + '%)', 'ok');
+      document.getElementById('sP').textContent = d.total_packets;
+      document.getElementById('sB').textContent = fmt(d.total_bytes);
+      document.getElementById('sPr').textContent = d.top_protocol;
+      document.getElementById('sBh').textContent = d.behavior_label;
+      document.getElementById('sCf').textContent = 'CONFIDENCE: ' + d.confidence + '%';
+      document.getElementById('sI').textContent = d.unique_ips.length;
+      document.getElementById('sA').textContent = Math.round(d.mean_packet_size);
+      document.getElementById('stats').classList.add('on');
+      document.getElementById('acts').classList.add('on');
+      sessionStorage.setItem('fpData', JSON.stringify(d));
+      const btn = document.getElementById('capBtn'); btn.disabled = false; btn.textContent = '▶ INITIATE CAPTURE SEQUENCE';
+    }
+
+    function reset() {
+      document.getElementById('urlInput').value = '';
+      document.getElementById('term').innerHTML = '';
+      document.getElementById('term').classList.remove('on');
+      document.getElementById('stats').classList.remove('on');
+      document.getElementById('acts').classList.remove('on');
+      document.getElementById('prog').classList.remove('on');
+      document.getElementById('progFill').style.width = '0%';
+    }
+  </script> -->
+</body>
+
+</html>

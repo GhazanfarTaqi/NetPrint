@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetPrint — Network Fingerprint Generator</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="styles/index.css">
+  <!-- <style>
+    :root {
+      --bg: #0D0D0D;
+      --primary: #7B2CBF;
+      --secondary: #00F5D4;
+      --accent: #FF006E;
+      --text: #F1F1F1;
+      --dim: rgba(241, 241, 241, 0.42);
+      --border: rgba(123, 44, 191, 0.22);
+      --bc: rgba(0, 245, 212, 0.18);
+      --gp: rgba(123, 44, 191, 0.12);
+      --gc: rgba(0, 245, 212, 0.1);
+      --mono: 'Space Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    #cd {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    #cr {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--secondary);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      opacity: 0.65;
+    }
+
+    #cr2 {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 245, 212, 0.22);
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 62px;
+      background: rgba(13, 13, 13, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .logo em {
+      color: var(--secondary);
+      font-style: normal;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2px;
+    }
+
+    nav ul a {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--dim);
+      text-decoration: none;
+      padding: 0.4rem 1rem;
+      border: 1px solid transparent;
+      letter-spacing: 0.12em;
+      transition: all 0.2s;
+    }
+
+    nav ul a:hover,
+    .act {
+      color: var(--secondary) !important;
+      border-color: var(--bc) !important;
+      background: var(--gc) !important;
+    }
+
+    .sys {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sd {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary);
+      animation: bk 2s infinite;
+    }
+
+    @keyframes bk {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.15;
+      }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 62px;
+      position: relative;
+    }
+
+    .hl {
+      padding: 5rem 3rem 4rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--secondary);
+      letter-spacing: 0.3em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fu 0.7s 0.2s forwards;
+    }
+
+    .htitle {
+      font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+      font-weight: 800;
+      line-height: 0.93;
+      letter-spacing: -0.025em;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fu 0.7s 0.4s forwards;
+    }
+
+    .htitle .t2 {
+      color: var(--secondary);
+    }
+
+    .htitle .t3 {
+      -webkit-text-stroke: 1px var(--primary);
+      color: transparent;
+    }
+
+    .hdesc {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      line-height: 1.95;
+      color: var(--dim);
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fu 0.7s 0.6s forwards;
+    }
+
+    .hcta {
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fu 0.7s 0.8s forwards;
+    }
+
+    .bm {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      background: var(--primary);
+      color: var(--text);
+      border: none;
+      padding: 0.95rem 2rem;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+
+    .bm:hover {
+      background: #9535d9;
+    }
+
+    .bg {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      background: transparent;
+      color: var(--secondary);
+      border: 1px solid var(--bc);
+      padding: 0.95rem 2rem;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .bg:hover {
+      background: var(--gc);
+    }
+
+    .hr {
+      position: relative;
+      height: 100%;
+      min-height: 500px;
+    }
+
+    #gc {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      animation: fu 0.7s 1s forwards;
+    }
+
+    .stat {
+      flex: 1;
+      padding: 1.5rem 2rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .sn {
+      font-family: var(--sans);
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .sl {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--dim);
+      letter-spacing: 0.12em;
+      margin-top: 0.25rem;
+    }
+
+    .mq {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 0;
+      background: rgba(0, 245, 212, 0.02);
+    }
+
+    .mi {
+      display: flex;
+      gap: 2.5rem;
+      animation: mq 22s linear infinite;
+      white-space: nowrap;
+    }
+
+    .mitem {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--dim);
+      letter-spacing: 0.2em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mitem::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    @keyframes mq {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .section {
+      padding: 6rem 3.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .sl2 {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--secondary);
+      letter-spacing: 0.35em;
+      margin-bottom: 0.85rem;
+    }
+
+    .stitle {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+
+    .stitle span {
+      color: var(--primary);
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .fcard {
+      background: var(--bg);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .fcard::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .fcard:hover {
+      background: rgba(123, 44, 191, 0.06);
+    }
+
+    .fcard:hover::after {
+      transform: scaleX(1);
+    }
+
+    .fn {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--primary);
+      letter-spacing: 0.2em;
+      margin-bottom: 1.2rem;
+    }
+
+    .ft {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+
+    .fd {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      line-height: 1.85;
+      color: var(--dim);
+    }
+
+    .qband {
+      background: rgba(0, 245, 212, 0.025);
+      border-top: 1px solid var(--bc);
+      border-bottom: 1px solid var(--bc);
+      padding: 5rem 3.5rem;
+    }
+
+    .qi {
+      max-width: 660px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .urow {
+      display: flex;
+      margin-top: 2.5rem;
+      border: 1px solid var(--bc);
+    }
+
+    .uin {
+      flex: 1;
+      background: rgba(0, 245, 212, 0.02);
+      border: none;
+      outline: none;
+      padding: 1.1rem 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .uin::placeholder {
+      color: var(--dim);
+    }
+
+    .ugo {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      background: var(--secondary);
+      color: var(--bg);
+      border: none;
+      padding: 1.1rem 1.8rem;
+      cursor: none;
+      font-weight: 700;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .ugo:hover {
+      background: #00dfc0;
+    }
+
+    .uhint {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--dim);
+      margin-top: 0.8rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 3.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+    }
+
+    .scan {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.045) 3px, rgba(0, 0, 0, 0.045) 4px);
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    @keyframes fu {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style> -->
+</head>
+
+<body>
+  <div class="scan"></div>
+  <div id="cd"></div>
+  <div id="cr"></div>
+  <div id="cr2"></div>
+
+  <nav>
+    <a href="index.html" class="logo">Net<em>Print</em></a>
+    <ul>
+      <li><a href="index.html" class="act">HOME</a></li>
+      <li><a href="analyze.html">ANALYZE</a></li>
+      <li><a href="compare.html">COMPARE</a></li>
+      <li><a href="results.html">RESULTS</a></li>
+    </ul>
+    <div class="sys">
+      <div class="sd"></div>SYS_ONLINE
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hl">
+        <p class="eyebrow">// NETWORK TRAFFIC ANALYSIS SYSTEM v1.0</p>
+        <h1 class="htitle">NETWORK<br><span class="t2">FINGER</span><br><span class="t3">PRINT</span></h1>
+        <p class="hdesc">Capture live packet traffic, extract behavioral signatures, and generate unique network
+          fingerprints for any website in real time using Scapy + Flask.</p>
+        <div class="hcta">
+          <a href="analyze.html" class="bm">ANALYZE SITE →</a>
+          <a href="compare.html" class="bg">COMPARE TWO →</a>
+        </div>
+      </div>
+      <div class="hr"><canvas id="gc"></canvas></div>
+    </section>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="sn">7</div>
+        <div class="sl">PROTOCOLS TRACKED</div>
+      </div>
+      <div class="stat">
+        <div class="sn">8</div>
+        <div class="sl">EXTRACTED FEATURES</div>
+      </div>
+      <div class="stat">
+        <div class="sn">5</div>
+        <div class="sl">BEHAVIOR CLASSES</div>
+      </div>
+      <div class="stat">
+        <div class="sn">RT</div>
+        <div class="sl">REAL-TIME CAPTURE</div>
+      </div>
+    </div>
+
+    <div class="mq">
+      <div class="mi">
+        <span class="mitem">PACKET CAPTURE</span><span class="mitem">PROTOCOL ANALYSIS</span><span class="mitem">DNS
+          FINGERPRINTING</span><span class="mitem">BEHAVIOR CLASSIFICATION</span><span class="mitem">TRAFFIC
+          VISUALIZATION</span><span class="mitem">SCAPY + FLASK</span><span class="mitem">REAL-TIME ANALYSIS</span><span
+          class="mitem">NETWORK INTELLIGENCE</span><span class="mitem">PACKET CAPTURE</span><span class="mitem">PROTOCOL
+          ANALYSIS</span><span class="mitem">DNS FINGERPRINTING</span><span class="mitem">BEHAVIOR
+          CLASSIFICATION</span><span class="mitem">TRAFFIC VISUALIZATION</span><span class="mitem">SCAPY +
+          FLASK</span><span class="mitem">REAL-TIME ANALYSIS</span><span class="mitem">NETWORK INTELLIGENCE</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <p class="sl2">// CAPABILITIES</p>
+      <h2 class="stitle">WHAT <span>NETPRINT</span> DOES</h2>
+      <div class="grid3">
+        <div class="fcard">
+          <p class="fn">01</p>
+          <p class="ft">Packet Capture</p>
+          <p class="fd">Live sniffing on your active network interface using Scapy. Stores raw traffic in .pcap format
+            with threaded capture so Flask stays responsive.</p>
+        </div>
+        <div class="fcard">
+          <p class="fn">02</p>
+          <p class="ft">Feature Extraction</p>
+          <p class="fd">Extracts packet sizes, protocol breakdown, inter-arrival times, DNS queries and unique
+            destination IPs from every captured packet.</p>
+        </div>
+        <div class="fcard">
+          <p class="fn">03</p>
+          <p class="ft">Fingerprint Generation</p>
+          <p class="fd">Assembles a structured behavioral fingerprint JSON with protocol distribution, traffic stats,
+            timestamp and site metadata.</p>
+        </div>
+        <div class="fcard">
+          <p class="fn">04</p>
+          <p class="ft">Behavior Classification</p>
+          <p class="fd">Classifies traffic as Streaming, Social Media, Static Content, API-Heavy or Unknown using
+            rule-based scoring with confidence percentage.</p>
+        </div>
+        <div class="fcard">
+          <p class="fn">05</p>
+          <p class="ft">Site Comparison</p>
+          <p class="fd">Analyze two websites and compare their fingerprints side by side — visualize traffic differences
+            in protocol, volume and behavior.</p>
+        </div>
+        <div class="fcard">
+          <p class="fn">06</p>
+          <p class="ft">Visualization</p>
+          <p class="fd">Protocol doughnut charts, packet size histograms, and inter-arrival time line graphs rendered
+            live with Chart.js.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="qband">
+      <div class="qi">
+        <p class="sl2" style="text-align:center">// QUICK START</p>
+        <h2 class="stitle" style="font-size:1.9rem;margin-bottom:0">ENTER A URL TO BEGIN</h2>
+        <div class="urow">
+          <input class="uin" id="qu" type="text" placeholder="https://www.example.com" />
+          <button class="ugo" onclick="go()">ANALYZE →</button>
+        </div>
+        <p class="uhint">Requires admin privileges · Default capture window: 10 seconds</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 NETPRINT — NETWORK FINGERPRINT GENERATOR</p>
+    <p>PYTHON · SCAPY · FLASK · CHART.JS</p>
+  </footer>
+  <script src="scripts/index.js"></script>
+  <!-- <script>
+    // CURSOR
+    const cd = document.getElementById('cd'), cr = document.getElementById('cr'), cr2 = document.getElementById('cr2');
+    let mx = 0, my = 0, rx = 0, ry = 0, rx2 = 0, ry2 = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cd.style.left = mx + 'px'; cd.style.top = my + 'px'; });
+    (function loop() { rx += (mx - rx) * 0.13; ry += (my - ry) * 0.13; rx2 += (mx - rx2) * 0.06; ry2 += (my - ry2) * 0.06; cr.style.left = rx + 'px'; cr.style.top = ry + 'px'; cr2.style.left = rx2 + 'px'; cr2.style.top = ry2 + 'px'; requestAnimationFrame(loop); })();
+
+    // GLOBE
+    (function () {
+      const canvas = document.getElementById('gc');
+      const C = { p: '#7B2CBF', c: '#00F5D4', a: '#FF006E' };
+      let W, H, cx, cy, R, ang = 0;
+      function resize() { const p = canvas.parentElement; W = p.offsetWidth; H = p.offsetHeight; canvas.width = W; canvas.height = H; cx = W / 2; cy = H / 2; R = Math.min(W, H) * 0.37; }
+      resize(); window.addEventListener('resize', resize);
+      const dots = []; for (let a = -9; a <= 9; a++)for (let b = 0; b < 18; b++)dots.push({ lat: a / 9 * Math.PI / 2, lon: b / 18 * Math.PI * 2 });
+      const arcs = Array.from({ length: 8 }, () => mkArc());
+      function mkArc() { return { lat1: (Math.random() - 0.5) * 1.4, lon1: Math.random() * Math.PI * 2, lat2: (Math.random() - 0.5) * 1.4, lon2: Math.random() * Math.PI * 2, t: Math.random(), sp: 0.002 + Math.random() * 0.003, col: Math.random() > 0.5 ? C.c : C.a }; }
+      function proj(lat, lon, rot) { const x = Math.cos(lat) * Math.sin(lon + rot), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon + rot); return { sx: cx + R * x, sy: cy - R * y, z }; }
+      function drawGrid(ctx, rot, isLat, N, M) {
+        for (let i = 0; i < N; i++) {
+          const pts = [];
+          for (let j = 0; j <= M; j++) {
+            const lat = isLat ? (i / (N - 1) * Math.PI - Math.PI / 2) : (j / M * Math.PI - Math.PI / 2);
+            const lon = isLat ? (j / M * Math.PI * 2) : (i / N * Math.PI * 2);
+            pts.push(proj(lat, lon, rot));
+          }
+          const bk = pts.filter(p => p.z < 0), fr = pts.filter(p => p.z >= 0);
+          [[bk, 'rgba(123,44,191,0.1)', 0.4], [fr, 'rgba(123,44,191,0.5)', 0.65]].forEach(([ps, col, lw]) => {
+            if (ps.length < 2) return;
+            ctx.beginPath(); ps.forEach((p, k) => k ? ctx.lineTo(p.sx, p.sy) : ctx.moveTo(p.sx, p.sy));
+            ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+          });
+        }
+      }
+      function frame() {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, W, H);
+        const rot = ang;
+        // Orbital rings
+        [[R + 6, 'rgba(123,44,191,0.22)'], [R + 22, 'rgba(0,245,212,0.08)'], [R + 44, 'rgba(255,0,110,0.05)']].forEach(([r, s]) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.strokeStyle = s; ctx.lineWidth = 1; ctx.stroke(); });
+        drawGrid(ctx, rot, true, 10, 80);
+        drawGrid(ctx, rot, false, 14, 80);
+        // Dots
+        dots.forEach(d => { const p = proj(d.lat, d.lon, rot); if (p.z < 0.05) return; ctx.beginPath(); ctx.arc(p.sx, p.sy, 0.8 + p.z * 1.5, 0, Math.PI * 2); ctx.fillStyle = p.z > 0.6 ? C.c : 'rgba(0,245,212,0.4)'; ctx.globalAlpha = 0.3 + p.z * 0.6; ctx.fill(); ctx.globalAlpha = 1; });
+        // Arcs
+        arcs.forEach(arc => {
+          const lat = arc.lat1 + (arc.lat2 - arc.lat1) * arc.t, lon = arc.lon1 + (arc.lon2 - arc.lon1) * arc.t;
+          const p = proj(lat, lon, rot);
+          if (p.z > 0) { const a = Math.sin(arc.t * Math.PI) * 0.9; ctx.beginPath(); ctx.arc(p.sx, p.sy, 2 + p.z * 1.5, 0, Math.PI * 2); ctx.fillStyle = arc.col; ctx.globalAlpha = a; ctx.fill(); ctx.globalAlpha = 1; }
+          arc.t += arc.sp; if (arc.t > 1) { Object.assign(arc, mkArc()); arc.t = 0; }
+        });
+        // Poles
+        [{ lat: Math.PI / 2, lon: 0 }, { lat: -Math.PI / 2, lon: 0 }].forEach(({ lat, lon }) => { const p = proj(lat, lon, rot); if (p.z > 0) { ctx.beginPath(); ctx.arc(p.sx, p.sy, 3.5, 0, Math.PI * 2); ctx.fillStyle = C.a; ctx.fill(); } });
+        ang += 0.0035; requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+
+    function go() { const u = document.getElementById('qu').value.trim(); if (!u) return; sessionStorage.setItem('analyzeUrl', u); window.location.href = 'analyze.html'; }
+    document.getElementById('qu').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  </script> -->
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compare Results — NetPrint</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/compare.css">
+</head>
+<body>
+<div class="scan"></div>
+<div id="cd"></div><div id="cr"></div><div id="cr2"></div>
+
+<nav>
+  <a href="index.html" class="logo">Net<em>Print</em></a>
+  <ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="analyze.html">ANALYZE</a></li>
+    <li><a href="compare.html" class="act">COMPARE</a></li>
+    <li><a href="results.html">RESULTS</a></li>
+  </ul>
+  <div class="sys"><div class="sd"></div>SYS_ONLINE</div>
+</nav>
+
+<div class="page">
+  <div class="ph">
+    <p class="pt">// MODULE 02 — RESULTS</p>
+    <h1 class="pti">COMPARISON RESULTS</h1>
+  </div>
+
+  <div class="cards-row">
+
+    <!-- SITE A -->
+    <div class="fp-card card-a">
+      <div class="card-header">
+        <span class="card-tag tag-a">SITE A</span>
+        <p class="card-url" id="aUrl">—</p>
+        <p class="card-behavior" id="aBehavior">—</p>
+        <p class="card-conf" id="aConf">—</p>
+      </div>
+      <div class="card-metrics">
+        <div class="metric"><div class="mlabel">TOTAL PACKETS</div><div class="mval" id="aPackets">—</div></div>
+        <div class="metric"><div class="mlabel">TOTAL BYTES</div><div class="mval" id="aBytes">—</div></div>
+        <div class="metric"><div class="mlabel">MEAN PACKET</div><div class="mval" id="aMean">—</div></div>
+        <div class="metric"><div class="mlabel">UNIQUE IPs</div><div class="mval" id="aIPs">—</div></div>
+        <div class="metric"><div class="mlabel">TOP PROTOCOL</div><div class="mval" id="aProto">—</div></div>
+        <div class="metric"><div class="mlabel">DNS QUERIES</div><div class="mval" id="aDNS">—</div></div>
+        <div class="metric"><div class="mlabel">MAX PACKET</div><div class="mval" id="aMax">—</div></div>
+        <div class="metric"><div class="mlabel">MIN PACKET</div><div class="mval" id="aMin">—</div></div>
+      </div>
+    </div>
+
+    <!-- SITE B -->
+    <div class="fp-card card-b">
+      <div class="card-header">
+        <span class="card-tag tag-b">SITE B</span>
+        <p class="card-url" id="bUrl">—</p>
+        <p class="card-behavior" id="bBehavior">—</p>
+        <p class="card-conf" id="bConf">—</p>
+      </div>
+      <div class="card-metrics">
+        <div class="metric"><div class="mlabel">TOTAL PACKETS</div><div class="mval" id="bPackets">—</div></div>
+        <div class="metric"><div class="mlabel">TOTAL BYTES</div><div class="mval" id="bBytes">—</div></div>
+        <div class="metric"><div class="mlabel">MEAN PACKET</div><div class="mval" id="bMean">—</div></div>
+        <div class="metric"><div class="mlabel">UNIQUE IPs</div><div class="mval" id="bIPs">—</div></div>
+        <div class="metric"><div class="mlabel">TOP PROTOCOL</div><div class="mval" id="bProto">—</div></div>
+        <div class="metric"><div class="mlabel">DNS QUERIES</div><div class="mval" id="bDNS">—</div></div>
+        <div class="metric"><div class="mlabel">MAX PACKET</div><div class="mval" id="bMax">—</div></div>
+        <div class="metric"><div class="mlabel">MIN PACKET</div><div class="mval" id="bMin">—</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <a href="compare.html" class="btn-back">← NEW COMPARISON</a>
+  </div>
+</div>
+
+<script src="scripts/compare_results.js"></script>
+</body>
+</html>

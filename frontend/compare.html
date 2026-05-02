@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compare — NetPrint</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles/compare.css">
+  <!-- <style>
+    :root {
+      --bg: #0D0D0D;
+      --primary: #7B2CBF;
+      --secondary: #00F5D4;
+      --accent: #FF006E;
+      --text: #F1F1F1;
+      --dim: rgba(241, 241, 241, 0.42);
+      --border: rgba(123, 44, 191, 0.22);
+      --bc: rgba(0, 245, 212, 0.18);
+      --gc: rgba(0, 245, 212, 0.08);
+      --mono: 'Space Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      cursor: none;
+    }
+
+    #cd {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--secondary);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    #cr {
+      position: fixed;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--secondary);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      opacity: 0.65;
+    }
+
+    #cr2 {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 245, 212, 0.22);
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3rem;
+      height: 62px;
+      background: rgba(13, 13, 13, 0.88);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+
+    .logo {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo em {
+      color: var(--secondary);
+      font-style: normal;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2px;
+    }
+
+    nav ul a {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--dim);
+      text-decoration: none;
+      padding: 0.4rem 1rem;
+      border: 1px solid transparent;
+      letter-spacing: 0.12em;
+      transition: all 0.2s;
+    }
+
+    nav ul a:hover,
+    .act {
+      color: var(--secondary) !important;
+      border-color: var(--bc) !important;
+      background: var(--gc) !important;
+    }
+
+    .sys {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sd {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--secondary);
+      animation: bk 2s infinite;
+    }
+
+    @keyframes bk {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.15;
+      }
+    }
+
+    .scan {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, 0.045) 3px, rgba(0, 0, 0, 0.045) 4px);
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    .page {
+      padding: 90px 3.5rem 4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .ph {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .pt {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--secondary);
+      letter-spacing: 0.3em;
+      margin-bottom: 0.7rem;
+    }
+
+    .pti {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.25rem;
+      align-items: end;
+      margin-bottom: 1.5rem;
+    }
+
+    .igrp {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .itag {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      padding: 0.3rem 0.8rem;
+      display: inline-block;
+      font-weight: 700;
+    }
+
+    .ta {
+      background: var(--secondary);
+      color: var(--bg);
+    }
+
+    .tb {
+      background: var(--accent);
+      color: var(--text);
+    }
+
+    .finput {
+      background: rgba(0, 0, 0, 0.4);
+      border: none;
+      outline: none;
+      padding: 0.9rem 1.1rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text);
+      width: 100%;
+      transition: border-bottom 0.2s;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .finput.ia:focus {
+      border-bottom-color: var(--secondary);
+    }
+
+    .finput.ib:focus {
+      border-bottom-color: var(--accent);
+    }
+
+    .finput::placeholder {
+      color: var(--dim);
+    }
+
+    .vs {
+      font-family: var(--sans);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--dim);
+      text-align: center;
+      padding-bottom: 0.9rem;
+    }
+
+    .btn-run {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--bg);
+      background: var(--primary);
+      border: none;
+      padding: 1rem 2rem;
+      cursor: none;
+      width: 100%;
+      transition: background 0.2s;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-run:hover {
+      background: #9535d9;
+    }
+
+    .btn-run:disabled {
+      background: rgba(123, 44, 191, 0.3);
+      color: var(--dim);
+    }
+
+    .prog {
+      display: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .prog.on {
+      display: block;
+    }
+
+    .prog-top {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--dim);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .prog-bar {
+      height: 3px;
+      background: rgba(123, 44, 191, 0.2);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      width: 0%;
+      transition: width 0.4s linear;
+    }
+
+    .res {
+      display: none;
+    }
+
+    .res.on {
+      display: block;
+    }
+
+    .sitehdr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .sh {
+      padding: 1.5rem 2rem;
+    }
+
+    .sha {
+      background: rgba(0, 245, 212, 0.04);
+      border-bottom: 2px solid var(--secondary);
+    }
+
+    .shb {
+      background: rgba(255, 0, 110, 0.04);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .stag {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.4rem;
+    }
+
+    .sta {
+      color: var(--secondary);
+    }
+
+    .stb {
+      color: var(--accent);
+    }
+
+    .surl {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .sbeh {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .sbha {
+      color: var(--secondary);
+    }
+
+    .sbhb {
+      color: var(--accent);
+    }
+
+    .ctable {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .ctable::before {
+      content: '// METRICS COMPARISON';
+      position: absolute;
+      top: -0.55rem;
+      left: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 0 0.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 0.8rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      text-align: left;
+    }
+
+    th {
+      color: var(--dim);
+      letter-spacing: 0.1em;
+      font-weight: 400;
+    }
+
+    td:first-child {
+      color: var(--dim);
+    }
+
+    td.va {
+      color: var(--secondary);
+    }
+
+    td.vb {
+      color: var(--accent);
+    }
+
+    td.win {
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cbar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .cbar::before {
+      content: '// PROTOCOL DISTRIBUTION COMPARISON';
+      position: absolute;
+      top: -0.55rem;
+      left: 1.25rem;
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 0 0.5rem;
+      letter-spacing: 0.12em;
+    }
+
+    .cbar canvas {
+      max-height: 260px;
+    }
+  </style> -->
+</head>
+
+<body>
+<div class="scan"></div>
+<div id="cd"></div><div id="cr"></div><div id="cr2"></div>
+
+<nav>
+  <a href="index.html" class="logo">Net<em>Print</em></a>
+  <ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="analyze.html">ANALYZE</a></li>
+    <li><a href="compare.html" class="act">COMPARE</a></li>
+    <li><a href="compare_results.html">RESULTS</a></li>
+  </ul>
+  <div class="sys"><div class="sd"></div>SYS_ONLINE</div>
+</nav>
+
+<div class="page">
+  <div class="ph">
+    <p class="pt">// MODULE 02</p>
+    <h1 class="pti">COMPARE TWO SITES</h1>
+  </div>
+
+  <!-- URL INPUTS -->
+  <div class="panel">
+    <span class="panel-label">// CAPTURE CONFIGURATION</span>
+
+    <div class="url-row">
+      <div class="url-group">
+        <label class="flabel">&gt; SITE A URL</label>
+        <input class="finput input-a" id="url1Input" type="text" placeholder="https://www.google.com" />
+      </div>
+      <div class="vs-divider">VS</div>
+      <div class="url-group">
+        <label class="flabel">&gt; SITE B URL</label>
+        <input class="finput input-b" id="url2Input" type="text" placeholder="https://www.wikipedia.org" />
+      </div>
+    </div>
+
+    <label class="flabel">&gt; CAPTURE DURATION (EACH SITE)</label>
+    <div class="dur-row">
+      <button class="dur-btn" onclick="setDur(5,this)">05 SEC</button>
+      <button class="dur-btn dur-sel" onclick="setDur(10,this)">10 SEC</button>
+      <button class="dur-btn" onclick="setDur(20,this)">20 SEC</button>
+    </div>
+
+    <button type="button" class="btn-cap" id="compareBtn">
+      ▶ COMPARE SITES
+    </button>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="prog" id="prog">
+    <div class="prog-top">
+      <span id="progLbl">CAPTURING...</span>
+      <span id="progPct">0%</span>
+    </div>
+    <div class="prog-bar">
+      <div class="prog-fill" id="progFill"></div>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div class="term" id="term"></div>
+
+  <!-- RESULTS -->
+  <div class="compare-results" id="compareResults">
+
+    <!-- SIDE BY SIDE CARDS -->
+    <div class="cards-row">
+
+      <!-- SITE A -->
+      <div class="fp-card card-a">
+        <div class="card-header">
+          <span class="card-tag tag-a">SITE A</span>
+          <p class="card-url" id="aUrl">—</p>
+          <p class="card-behavior" id="aBehavior">—</p>
+          <p class="card-conf" id="aConf">—</p>
+        </div>
+        <div class="card-metrics">
+          <div class="metric"><div class="mlabel">TOTAL PACKETS</div><div class="mval" id="aPackets">—</div></div>
+          <div class="metric"><div class="mlabel">TOTAL BYTES</div><div class="mval" id="aBytes">—</div></div>
+          <div class="metric"><div class="mlabel">MEAN PACKET</div><div class="mval" id="aMean">—</div></div>
+          <div class="metric"><div class="mlabel">UNIQUE IPs</div><div class="mval" id="aIPs">—</div></div>
+          <div class="metric"><div class="mlabel">TOP PROTOCOL</div><div class="mval" id="aProto">—</div></div>
+        </div>
+      </div>
+
+      <!-- SITE B -->
+      <div class="fp-card card-b">
+        <div class="card-header">
+          <span class="card-tag tag-b">SITE B</span>
+          <p class="card-url" id="bUrl">—</p>
+          <p class="card-behavior" id="bBehavior">—</p>
+          <p class="card-conf" id="bConf">—</p>
+        </div>
+        <div class="card-metrics">
+          <div class="metric"><div class="mlabel">TOTAL PACKETS</div><div class="mval" id="bPackets">—</div></div>
+          <div class="metric"><div class="mlabel">TOTAL BYTES</div><div class="mval" id="bBytes">—</div></div>
+          <div class="metric"><div class="mlabel">MEAN PACKET</div><div class="mval" id="bMean">—</div></div>
+          <div class="metric"><div class="mlabel">UNIQUE IPs</div><div class="mval" id="bIPs">—</div></div>
+          <div class="metric"><div class="mlabel">TOP PROTOCOL</div><div class="mval" id="bProto">—</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="scripts/compare.js"></script>
+</body>
+
+</html>
