@@ -5,7 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Compare Results — NetPrint</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <link rel="stylesheet" href="styles/compare.css">
+<style>
+/* ── Page layout ───────────────────────────────────── */
+.ph { padding: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; }
+.pt { font-family: var(--mono); font-size: 0.58rem; color: var(--secondary); letter-spacing: 0.3em; margin-bottom: 0.7rem; }
+.pti { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+
+/* ── Legend ────────────────────────────────────────── */
+.legend-bar {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: rgba(123,44,191,0.04);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+.leg-item { display: flex; align-items: center; gap: 0.6rem; }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.leg-dot-a { background: var(--secondary); }
+.leg-dot-b { background: var(--accent); }
+.leg-label { font-family: var(--mono); font-size: 0.62rem; color: var(--dim); }
+.leg-url { font-family: var(--mono); font-size: 0.7rem; color: var(--text); }
+
+/* ── Fingerprint header cards ──────────────────────── */
+.fp-headers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+.fphdr {
+  padding: 1.5rem 2rem;
+  position: relative;
+}
+.fphdr-a { background: rgba(0,245,212,0.04); border-top: 2px solid var(--secondary); }
+.fphdr-b { background: rgba(255,0,110,0.04); border-top: 2px solid var(--accent); }
+.fptag { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.2em; padding: 0.2rem 0.7rem; font-weight: 700; display: inline-block; margin-bottom: 0.6rem; }
+.fptag-a { background: var(--secondary); color: var(--bg); }
+.fptag-b { background: var(--accent); color: var(--text); }
+.fpurl { font-family: var(--mono); font-size: 0.7rem; color: var(--text); margin-bottom: 0.35rem; word-break: break-all; }
+.fpbeh { font-family: var(--sans); font-size: 1.1rem; font-weight: 800; margin-bottom: 0.2rem; }
+.fphdr-a .fpbeh { color: var(--secondary); }
+.fphdr-b .fpbeh { color: var(--accent); }
+.fpconf { font-family: var(--mono); font-size: 0.6rem; color: var(--dim); }
+
+/* ── Stat grid ─────────────────────────────────────── */
+.sgrid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+.sc { background: var(--bg); padding: 1.1rem 1.25rem; }
+.slb { font-family: var(--mono); font-size: 0.52rem; color: var(--dim); letter-spacing: 0.1em; margin-bottom: 0.35rem; }
+.sv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+.sv { font-family: var(--sans); font-size: 1rem; font-weight: 800; }
+.sv-a { color: var(--secondary); }
+.sv-b { color: var(--accent); }
+.sv.higher { color: #FF006E !important; }
+.sv.lower  { color: #00F5D4 !important; }
+
+/* ── Charts ────────────────────────────────────────── */
+.charts2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+.cpanel { background: var(--bg); padding: 1.75rem; position: relative; }
+.cpanel::before { content: attr(data-l); position: absolute; top: -0.55rem; left: 1.25rem; font-family: var(--mono); font-size: 0.55rem; color: var(--secondary); background: var(--bg); padding: 0 0.5rem; letter-spacing: 0.12em; }
+.cpanel canvas { max-height: 260px; }
+.cfull { background: var(--bg); border: 1px solid var(--border); padding: 1.75rem; margin-bottom: 1.5rem; position: relative; }
+.cfull::before { content: attr(data-l); position: absolute; top: -0.55rem; left: 1.25rem; font-family: var(--mono); font-size: 0.55rem; color: var(--secondary); background: var(--bg); padding: 0 0.5rem; letter-spacing: 0.12em; }
+.cfull canvas { max-height: 220px; }
+
+/* ── Details ───────────────────────────────────────── */
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.dp { background: var(--bg); padding: 1.75rem; position: relative; }
+.dp::before { content: attr(data-l); position: absolute; top: -0.55rem; left: 1.25rem; font-family: var(--mono); font-size: 0.55rem; color: var(--secondary); background: var(--bg); padding: 0 0.5rem; letter-spacing: 0.12em; }
+.dlist { list-style: none; }
+.dlist li { font-family: var(--mono); font-size: 0.65rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); display: flex; gap: 0.5rem; align-items: baseline; }
+.dlist li:last-child { border-bottom: none; }
+.dlist li .dot-a { color: var(--secondary); flex-shrink: 0; }
+.dlist li .dot-b { color: var(--accent); flex-shrink: 0; }
+.dlist li span { color: var(--dim); }
+
+/* ── Actions ───────────────────────────────────────── */
+.brow { display: flex; gap: 1rem; }
+.btn-back { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; color: var(--secondary); background: transparent; border: 1px solid var(--bc); padding: 0.85rem 1.75rem; cursor: none; text-decoration: none; display: inline-block; transition: all 0.2s; }
+.btn-back:hover { background: var(--gc); }
+.btn-new { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em; color: var(--bg); background: var(--secondary); border: none; padding: 0.85rem 1.75rem; cursor: none; text-decoration: none; display: inline-block; transition: background 0.2s; }
+.btn-new:hover { background: #00dfc0; }
+</style>
 </head>
 <body>
 <div class="scan"></div>
@@ -23,58 +130,136 @@
 </nav>
 
 <div class="page">
+
   <div class="ph">
-    <p class="pt">// MODULE 02 — RESULTS</p>
-    <h1 class="pti">COMPARISON RESULTS</h1>
+    <div>
+      <p class="pt">// MODULE 02 — RESULTS</p>
+      <h1 class="pti">COMPARISON RESULTS</h1>
+    </div>
+    <div class="brow">
+      <a href="compare.html" class="btn-back">← NEW COMPARISON</a>
+      <a href="analyze.html" class="btn-new">ANALYZE SINGLE</a>
+    </div>
   </div>
 
-  <div class="cards-row">
-
-    <!-- SITE A -->
-    <div class="fp-card card-a">
-      <div class="card-header">
-        <span class="card-tag tag-a">SITE A</span>
-        <p class="card-url" id="aUrl">—</p>
-        <p class="card-behavior" id="aBehavior">—</p>
-        <p class="card-conf" id="aConf">—</p>
-      </div>
-      <div class="card-metrics">
-        <div class="metric"><div class="mlabel">TOTAL PACKETS</div><div class="mval" id="aPackets">—</div></div>
-        <div class="metric"><div class="mlabel">TOTAL BYTES</div><div class="mval" id="aBytes">—</div></div>
-        <div class="metric"><div class="mlabel">MEAN PACKET</div><div class="mval" id="aMean">—</div></div>
-        <div class="metric"><div class="mlabel">UNIQUE IPs</div><div class="mval" id="aIPs">—</div></div>
-        <div class="metric"><div class="mlabel">TOP PROTOCOL</div><div class="mval" id="aProto">—</div></div>
-        <div class="metric"><div class="mlabel">DNS QUERIES</div><div class="mval" id="aDNS">—</div></div>
-        <div class="metric"><div class="mlabel">MAX PACKET</div><div class="mval" id="aMax">—</div></div>
-        <div class="metric"><div class="mlabel">MIN PACKET</div><div class="mval" id="aMin">—</div></div>
+  <!-- LEGEND -->
+  <div class="legend-bar">
+    <div class="leg-item">
+      <div class="leg-dot leg-dot-a"></div>
+      <div>
+        <div class="leg-label">SITE A</div>
+        <div class="leg-url" id="legendA">—</div>
       </div>
     </div>
-
-    <!-- SITE B -->
-    <div class="fp-card card-b">
-      <div class="card-header">
-        <span class="card-tag tag-b">SITE B</span>
-        <p class="card-url" id="bUrl">—</p>
-        <p class="card-behavior" id="bBehavior">—</p>
-        <p class="card-conf" id="bConf">—</p>
-      </div>
-      <div class="card-metrics">
-        <div class="metric"><div class="mlabel">TOTAL PACKETS</div><div class="mval" id="bPackets">—</div></div>
-        <div class="metric"><div class="mlabel">TOTAL BYTES</div><div class="mval" id="bBytes">—</div></div>
-        <div class="metric"><div class="mlabel">MEAN PACKET</div><div class="mval" id="bMean">—</div></div>
-        <div class="metric"><div class="mlabel">UNIQUE IPs</div><div class="mval" id="bIPs">—</div></div>
-        <div class="metric"><div class="mlabel">TOP PROTOCOL</div><div class="mval" id="bProto">—</div></div>
-        <div class="metric"><div class="mlabel">DNS QUERIES</div><div class="mval" id="bDNS">—</div></div>
-        <div class="metric"><div class="mlabel">MAX PACKET</div><div class="mval" id="bMax">—</div></div>
-        <div class="metric"><div class="mlabel">MIN PACKET</div><div class="mval" id="bMin">—</div></div>
+    <div class="leg-item">
+      <div class="leg-dot leg-dot-b"></div>
+      <div>
+        <div class="leg-label">SITE B</div>
+        <div class="leg-url" id="legendB">—</div>
       </div>
     </div>
-
   </div>
 
-  <div style="margin-top: 2rem;">
-    <a href="compare.html" class="btn-back">← NEW COMPARISON</a>
+  <!-- FINGERPRINT HEADER CARDS -->
+  <div class="fp-headers">
+    <div class="fphdr fphdr-a">
+      <span class="fptag fptag-a">SITE A</span>
+      <p class="fpurl" id="aUrl">—</p>
+      <p class="fpbeh" id="aBeh">—</p>
+      <p class="fpconf" id="aConf">—</p>
+    </div>
+    <div class="fphdr fphdr-b">
+      <span class="fptag fptag-b">SITE B</span>
+      <p class="fpurl" id="bUrl">—</p>
+      <p class="fpbeh" id="bBeh">—</p>
+      <p class="fpconf" id="bConf">—</p>
+    </div>
   </div>
+
+  <!-- STAT GRID -->
+  <div class="sgrid">
+    <div class="sc">
+      <div class="slb">TOTAL PACKETS</div>
+      <div class="sv-row">
+        <div class="sv sv-a" id="aPackets">—</div>
+        <div class="sv sv-b" id="bPackets">—</div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="slb">TOTAL BYTES</div>
+      <div class="sv-row">
+        <div class="sv sv-a" id="aBytes">—</div>
+        <div class="sv sv-b" id="bBytes">—</div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="slb">MEAN PACKET</div>
+      <div class="sv-row">
+        <div class="sv sv-a" id="aMean">—</div>
+        <div class="sv sv-b" id="bMean">—</div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="slb">UNIQUE IPs</div>
+      <div class="sv-row">
+        <div class="sv sv-a" id="aIPs">—</div>
+        <div class="sv sv-b" id="bIPs">—</div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="slb">MAX PACKET</div>
+      <div class="sv-row">
+        <div class="sv sv-a" id="aMax">—</div>
+        <div class="sv sv-b" id="bMax">—</div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="slb">MIN PACKET</div>
+      <div class="sv-row">
+        <div class="sv sv-a" id="aMin">—</div>
+        <div class="sv sv-b" id="bMin">—</div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="slb">DNS QUERIES</div>
+      <div class="sv-row">
+        <div class="sv sv-a" id="aDNS">—</div>
+        <div class="sv sv-b" id="bDNS">—</div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="slb">TOP PROTOCOL</div>
+      <div class="sv-row">
+        <div class="sv sv-a" id="aProto">—</div>
+        <div class="sv sv-b" id="bProto">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAPPING CHARTS -->
+  <div class="charts2">
+    <div class="cpanel" data-l="// PROTOCOL DISTRIBUTION — OVERLAPPING">
+      <canvas id="protoChart"></canvas>
+    </div>
+    <div class="cpanel" data-l="// PACKET SIZE HISTOGRAM — OVERLAPPING">
+      <canvas id="sizeChart"></canvas>
+    </div>
+  </div>
+
+  <div class="cfull" data-l="// INTER-ARRIVAL TIMES — SITE A (CYAN) vs SITE B (PINK)">
+    <canvas id="iatChart"></canvas>
+  </div>
+
+  <!-- IP + DNS LISTS SIDE BY SIDE -->
+  <div class="details">
+    <div class="dp" data-l="// UNIQUE DESTINATION IPs">
+      <ul class="dlist" id="ipList"></ul>
+    </div>
+    <div class="dp" data-l="// DNS QUERIES">
+      <ul class="dlist" id="dnsList"></ul>
+    </div>
+  </div>
+
 </div>
 
 <script src="scripts/compare_results.js"></script>

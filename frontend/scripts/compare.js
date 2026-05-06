@@ -102,7 +102,7 @@ async function startCompare() {
   }, 1000);
 
   try {
-    const response = await fetch("http://127.0.0.1:5000/api/compare", {
+    const response = await fetch("/api/compare", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ url1, url2, duration: dur }),
@@ -126,6 +126,7 @@ async function startCompare() {
     // return;
     const encoded = encodeURIComponent(JSON.stringify(data));
     window.location.href = `compare_results.html?data=${encoded}`;
+    
   } catch (err) {
     clearInterval(capIv);
     console.error("Compare error:", err);
