@@ -16,7 +16,7 @@ class PacketsCapturing:
         traffic_thread = threading.Thread(target=self.generateTraffic, args=(url,))
         traffic_thread.start()
 
-        packets = sniff( timeout=duration, iface=r"\Device\NPF_{B6FA279F-A89F-46A9-9817-81EF12D34FE9}")
+        packets = sniff( timeout=duration)
 
         traffic_thread.join()
 
