@@ -1,0 +1,162 @@
+[
+    {
+        "id": 1,
+        "url": "https://example.com",
+        "expected": "Static Content",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_1.pcap'"
+    },
+    {
+        "id": 2,
+        "url": "https://wikipedia.org",
+        "expected": "Static Content",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_2.pcap'"
+    },
+    {
+        "id": 3,
+        "url": "https://www.gnu.org",
+        "expected": "Static Content",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_3.pcap'"
+    },
+    {
+        "id": 4,
+        "url": "https://arxiv.org",
+        "expected": "Static Content",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_4.pcap'"
+    },
+    {
+        "id": 5,
+        "url": "https://news.ycombinator.com",
+        "expected": "Static Content",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_5.pcap'"
+    },
+    {
+        "id": 6,
+        "url": "https://api.github.com",
+        "expected": "API-Heavy",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_6.pcap'"
+    },
+    {
+        "id": 7,
+        "url": "https://api.ipify.org?format=json",
+        "expected": "API-Heavy",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_7.pcap'"
+    },
+    {
+        "id": 8,
+        "url": "https://jsonplaceholder.typicode.com/posts",
+        "expected": "API-Heavy",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_8.pcap'"
+    },
+    {
+        "id": 9,
+        "url": "https://pokeapi.co/api/v2/pokemon/ditto",
+        "expected": "API-Heavy",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_9.pcap'"
+    },
+    {
+        "id": 10,
+        "url": "https://httpbin.org/get",
+        "expected": "API-Heavy",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_10.pcap'"
+    },
+    {
+        "id": 11,
+        "url": "https://reddit.com",
+        "expected": "Social Media",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_11.pcap'"
+    },
+    {
+        "id": 12,
+        "url": "https://twitter.com",
+        "expected": "Social Media",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_12.pcap'"
+    },
+    {
+        "id": 13,
+        "url": "https://facebook.com",
+        "expected": "Social Media",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_13.pcap'"
+    },
+    {
+        "id": 14,
+        "url": "https://linkedin.com",
+        "expected": "Social Media",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_14.pcap'"
+    },
+    {
+        "id": 15,
+        "url": "https://discord.com",
+        "expected": "Social Media",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_15.pcap'"
+    },
+    {
+        "id": 16,
+        "url": "https://youtube.com",
+        "expected": "Streaming",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_16.pcap'"
+    },
+    {
+        "id": 17,
+        "url": "https://twitch.tv",
+        "expected": "Streaming",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_17.pcap'"
+    },
+    {
+        "id": 18,
+        "url": "https://netflix.com",
+        "expected": "Streaming",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_18.pcap'"
+    },
+    {
+        "id": 19,
+        "url": "https://spotify.com",
+        "expected": "Streaming",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_19.pcap'"
+    },
+    {
+        "id": 20,
+        "url": "https://vimeo.com",
+        "expected": "Streaming",
+        "actual": "ERROR",
+        "status": "FAIL",
+        "error": "[Errno 2] No such file or directory: 'C:\\\\Users\\\\ghaza\\\\OneDrive\\\\Desktop\\\\Semester 4\\\\Computer Network\\\\Project\\\\NetworkFingerprint\\\\backend\\\\captureFiles\\\\test_20.pcap'"
+    }
+]

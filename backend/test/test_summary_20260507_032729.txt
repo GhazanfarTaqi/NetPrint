@@ -1,0 +1,77 @@
+==================================================
+ NETPRINT — BATCH TEST REPORT
+==================================================
+Date       : 2026-05-07 03:27:29
+Duration   : 190.97s total (10s per site)
+
+--- SUMMARY ---
+Total Tests : 20
+Successful  : 0
+Failed      : 20
+Correct     : 0
+Incorrect   : 0
+Accuracy    : 0%
+
+--- BEHAVIOR DISTRIBUTION ---
+
+--- DETAILED RESULTS ---
+[FAIL] https://example.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_1.pcap'
+
+[FAIL] https://wikipedia.org
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_2.pcap'
+
+[FAIL] https://www.gnu.org
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_3.pcap'
+
+[FAIL] https://arxiv.org
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_4.pcap'
+
+[FAIL] https://news.ycombinator.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_5.pcap'
+
+[FAIL] https://api.github.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_6.pcap'
+
+[FAIL] https://api.ipify.org?format=json
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_7.pcap'
+
+[FAIL] https://jsonplaceholder.typicode.com/posts
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_8.pcap'
+
+[FAIL] https://pokeapi.co/api/v2/pokemon/ditto
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_9.pcap'
+
+[FAIL] https://httpbin.org/get
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_10.pcap'
+
+[FAIL] https://reddit.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_11.pcap'
+
+[FAIL] https://twitter.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_12.pcap'
+
+[FAIL] https://facebook.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_13.pcap'
+
+[FAIL] https://linkedin.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_14.pcap'
+
+[FAIL] https://discord.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_15.pcap'
+
+[FAIL] https://youtube.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_16.pcap'
+
+[FAIL] https://twitch.tv
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_17.pcap'
+
+[FAIL] https://netflix.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_18.pcap'
+
+[FAIL] https://spotify.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_19.pcap'
+
+[FAIL] https://vimeo.com
+       Error: [Errno 2] No such file or directory: 'C:\\Users\\ghaza\\OneDrive\\Desktop\\Semester 4\\Computer Network\\Project\\NetworkFingerprint\\backend\\captureFiles\\test_20.pcap'
+
