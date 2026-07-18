@@ -1,0 +1,53 @@
+{
+  "feature_cols": [
+    "totalPackets",
+    "totalBytesTransferred",
+    "meanPktSize",
+    "minPktSize",
+    "maxPktSize",
+    "uniqueDestIPs",
+    "dnsQueryCount",
+    "packets_per_ip",
+    "mean_iat",
+    "iat_std",
+    "pct_HTTPS",
+    "pct_HTTP",
+    "pct_TCP",
+    "pct_UDP",
+    "pct_DNS",
+    "pct_ICMP",
+    "pct_ARP",
+    "bytesPerSecond"
+  ],
+  "labels": [
+    "gaming",
+    "news",
+    "shopping",
+    "social_media",
+    "streaming"
+  ],
+  "n_estimators": 200,
+  "test_accuracy": 0.9733,
+  "cv_mean": 0.976,
+  "cv_std": 0.0053,
+  "feature_importances": {
+    "totalPackets": 0.106865,
+    "totalBytesTransferred": 0.107308,
+    "meanPktSize": 0.090216,
+    "minPktSize": 0.000546,
+    "maxPktSize": 0.08964,
+    "uniqueDestIPs": 0.075338,
+    "dnsQueryCount": 0.0,
+    "packets_per_ip": 0.098211,
+    "mean_iat": 0.093947,
+    "iat_std": 0.085556,
+    "pct_HTTPS": 0.053627,
+    "pct_HTTP": 0.016882,
+    "pct_TCP": 0.0,
+    "pct_UDP": 0.067313,
+    "pct_DNS": 0.0,
+    "pct_ICMP": 0.0,
+    "pct_ARP": 0.0,
+    "bytesPerSecond": 0.114551
+  }
+}
